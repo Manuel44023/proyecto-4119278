@@ -9,6 +9,11 @@ class Info extends BaseController
 {
     public function index(): string
     {
+        // Deja constancia de cada visita en writable/logs/
+        log_message('info', 'Página de información consultada desde {ip}', [
+            'ip' => $this->request->getIPAddress(),
+        ]);
+
         $proyecto = config('Proyecto');
 
         $lineas = [];
